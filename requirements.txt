@@ -1,0 +1,10 @@
+# Runtime dependencies for netscan.
+# The core scanner uses only the Python standard library. `rich` is optional
+# and only prettifies the console table; without it a plain-text table is used.
+rich>=13.0
+
+# Development / testing extras (install with: pip install -r requirements.txt)
+pytest>=8.0
+pytest-asyncio>=0.23
+pytest-cov>=5.0
+ruff>=0.5

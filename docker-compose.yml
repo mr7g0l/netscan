@@ -1,0 +1,38 @@
+# Local, self-contained test environment for netscan.
+#
+# Brings up a few well-known services bound to localhost so you can validate
+# scanning and fingerprinting reproducibly and safely. Do NOT point netscan at
+# anything other than these local services (or hosts you own / are authorised
+# to test).
+#
+#   docker compose up -d      # start
+#   netscan 127.0.0.1 -p 22,80,3000
+#   docker compose down       # stop
+services:
+  # HTTP server -> fingerprints as "http nginx <version>" on port 8080.
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+
+  # SSH server -> fingerprints as "ssh OpenSSH <version>" on port 2222.
+  ssh:
+    image: linuxserver/openssh-server:latest
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - USER_NAME=netscan
+      - PASSWORD_ACCESS=true
+      - USER_PASSWORD=netscan
+    ports:
+      - "127.0.0.1:2222:2222"
+    restart: unless-stopped
+
+  # Optional deliberately-vulnerable web app -> HTTP on port 3000.
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
