@@ -1,5 +1,9 @@
 # netscan
 
+[![CI](https://github.com/mr7security/netscan/actions/workflows/ci.yml/badge.svg)](https://github.com/mr7security/netscan/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+
 A small, educational TCP network scanner and service fingerprinter — a
 "mini-nmap" written in pure Python 3.11+ (standard library only; `rich` is an
 optional dependency used only to prettify the console table).
@@ -37,7 +41,7 @@ Requires Python **3.11+**.
 
 ```bash
 # Clone and install (editable) with the optional rich + dev extras
-git clone https://github.com/veinte/netscan.git
+git clone https://github.com/mr7security/netscan.git
 cd netscan
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"      # or: make install-dev
